@@ -53,10 +53,6 @@ import unifi_changes  # noqa: E402
 import unifi_internal  # noqa: E402
 
 LABEL = "io.github.edmprojects.unifi-broker"
-# Labels of earlier installs. An update from one of them runs that install's
-# code, which loads the new label from the old plist path; the next update or
-# uninstall removes the old plist.
-LEGACY_LABELS = ("com.ethanmillstein.unifi-broker",)
 SERVICE_USER = "_unifibroker"
 SERVICE_GROUP = "unifibroker"
 PYTHON = "/usr/bin/python3"
@@ -498,7 +494,6 @@ def install(repo, layout, system, confirm=input, owner=None, update=False, runni
     write_root_file(system, layout.plist, plist)
     if loaded(system):
         system.run(["/bin/launchctl", "bootout", f"system/{LABEL}"])
-    remove_legacy_jobs(system, layout)
     bootstrap(system, layout)
     # Written last: until it exists, a failed first install can simply be rerun.
     write_root_file(system, layout.version, (commit + "\n").encode())
@@ -509,16 +504,6 @@ def install(repo, layout, system, confirm=input, owner=None, update=False, runni
         steps.append(f'sudo "{layout.command}" set-key')
     print("Installed. Next: " + ", then ".join(steps) if steps else "Installed. The broker is restarting.")
     return True
-
-
-def remove_legacy_jobs(system, layout):
-    """Unload and delete the plists of earlier labels (see LEGACY_LABELS)."""
-    for label in LEGACY_LABELS:
-        if loaded(system, label):
-            system.run(["/bin/launchctl", "bootout", f"system/{label}"])
-        legacy = layout.launch_daemons / f"{label}.plist"
-        if legacy.exists():
-            legacy.unlink()
 
 
 def exclude_from_backups(system, path):
@@ -608,10 +593,10 @@ def launchd_plist(layout):
     }
 
 
-def loaded(system, label=LABEL):
+def loaded(system):
     if system.dry_run:
         return False
-    return subprocess.run(["/bin/launchctl", "print", f"system/{label}"], capture_output=True).returncode == 0
+    return subprocess.run(["/bin/launchctl", "print", f"system/{LABEL}"], capture_output=True).returncode == 0
 
 
 def ensure_accounts(system, owner):
@@ -667,7 +652,6 @@ def uninstall(layout, system, confirm=input):
     system.require_root()
     if loaded(system):
         system.run(["/bin/launchctl", "bootout", f"system/{LABEL}"])
-    remove_legacy_jobs(system, layout)
     for path in (layout.plist, layout.command, layout.gateway):
         if path.exists():
             path.unlink()

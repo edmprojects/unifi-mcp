@@ -308,6 +308,8 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(self.system.recorded[-1], ["chown", "root:wheel", str(self.layout.code / ".VERSION.new")])
         self.assertRegex(output, r"new: unifi_service\.py \(\d+ lines, sha256 [0-9a-f]{12}\)")
         self.assertNotIn("+++", output)
+        self.assertIn("Next: sudo", output)
+        self.assertIn("set-gateway <address>, then", output)
 
     def test_the_daemon_runs_the_installed_code_as_the_service_user(self):
         self.install()
@@ -428,19 +430,6 @@ class InstallTest(unittest.TestCase):
 
         self.assertEqual(unifi_service.launchd_plist(self.layout)["ThrottleInterval"], 10)
         self.assertEqual(plistlib.loads(self.layout.plist.read_bytes())["ThrottleInterval"], 20)
-
-    def test_install_removes_the_plist_of_an_earlier_label(self):
-        # An update from an install with an earlier label runs that install's
-        # code, which writes the new label into the old plist path.
-        self.layout.launch_daemons.mkdir(parents=True)
-        legacy = self.layout.launch_daemons / "com.ethanmillstein.unifi-broker.plist"
-        legacy.write_bytes(b"old")
-
-        _, output = self.install()
-
-        self.assertFalse(legacy.exists())
-        self.assertTrue(self.layout.plist.exists())
-        self.assertIn("set-gateway <address>, then", output)
 
     def test_uninstall_keeps_the_key_unless_confirmed(self):
         self.install()

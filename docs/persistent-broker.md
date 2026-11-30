@@ -49,8 +49,6 @@ Running a repo script with `sudo` runs code the owner's account, and so any agen
 
 Every later update runs the installed, root-owned copy: `sudo "$UNIFI_BROKER" update --repo <checkout>`. It refuses uncommitted broker or spec changes, then shows a diff it computes itself between each installed file and the repo's version. It does not use `git diff`, whose output the repo's own git configuration can alter, and it runs git as the owner rather than root. It asks for confirmation, copies the files root-owned, records the commit, and restarts the daemon with launch settings rendered by the newly installed code. An agent's edit to the repo reaches the running broker only after the owner reads that diff and confirms.
 
-An update from an install that used an earlier launchd label loads the new label from the old plist path; the following update or uninstall removes the old plist.
-
 ### The MCP side
 
 The MCP server runs as the owner and connects to the client socket. It refuses a socket the broker's user does not own, or whose directory other users can enter. The owner gains the `unifibroker` group at install, so a long-running MCP client needs one restart afterwards to pick it up.
