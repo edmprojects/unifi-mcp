@@ -5,6 +5,7 @@ import {
   type ApiOperationId
 } from "./api-operations.js";
 import type { BrokerRequester } from "./broker-client.js";
+import { asRecord } from "./normalize.js";
 import {
   INTERNAL_WRITES,
   type InternalReadId,
@@ -52,10 +53,39 @@ export class UnifiApiClient {
     name: InternalReadId,
     params: ApiParams = {}
   ): Promise<Record<string, unknown>> {
-    return asObject(
+    const result = asObject(
       await this.broker.request({ operation: "read-internal", name, params }),
       "read-internal"
     );
+    return name === "traffic" ? this.withAppNames(result) : result;
+  }
+
+  /**
+   * Adds applicationName and categoryName to every traffic entry. Traffic
+   * reports DPI IDs only; the names come from the documented DPI lists, and
+   * an ID missing from them is named null.
+   */
+  private async withAppNames(
+    result: Record<string, unknown>
+  ): Promise<Record<string, unknown>> {
+    const entries = trafficEntries(result);
+    const appIds = [...new Set(entries.map((entry) => entry.application))];
+    const [categories, ...appPages] = await Promise.all([
+      this.read("getDpiApplicationCategories", { limit: 200 }),
+      ...chunks(appIds, APP_IDS_PER_REQUEST).map((ids) =>
+        this.read("getDpiApplications", {
+          limit: ids.length,
+          filter: `id.in(${ids.join(",")})`
+        })
+      )
+    ]);
+    const categoryName = namesById([categories]);
+    const appName = namesById(appPages);
+    for (const entry of entries) {
+      entry.applicationName = appName.get(entry.application) ?? null;
+      entry.categoryName = categoryName.get(entry.category) ?? null;
+    }
+    return result;
   }
 
   /** One call for the common "what is this device doing" question. */
@@ -136,6 +166,53 @@ export class UnifiApiClient {
       "apply-change"
     );
   }
+}
+
+/** The broker caps a filter at 1,000 characters; 100 IDs of up to 6 digits fit. */
+const APP_IDS_PER_REQUEST = 100;
+
+type TrafficEntry = Record<string, unknown> & {
+  application: number;
+  category?: unknown;
+};
+
+/** Every per-app entry of a traffic read: the totals and each client's usage. */
+function trafficEntries(result: Record<string, unknown>): TrafficEntry[] {
+  const entries: unknown[] = [];
+  for (const item of arrayOf(result.items)) {
+    entries.push(...arrayOf(asRecord(item).total_usage_by_app));
+    for (const client of arrayOf(asRecord(item).client_usage_by_app)) {
+      entries.push(...arrayOf(asRecord(client).usage_by_app));
+    }
+  }
+  return entries.filter(
+    (entry): entry is TrafficEntry =>
+      typeof asRecord(entry).application === "number"
+  );
+}
+
+/** id → name from documented list reads ({ result: { data: [{ id, name }] } }). */
+function namesById(reads: Record<string, unknown>[]): Map<unknown, string> {
+  const names = new Map<unknown, string>();
+  for (const read of reads) {
+    for (const row of arrayOf(asRecord(read.result).data)) {
+      const { id, name } = asRecord(row);
+      if (typeof name === "string") names.set(id, name);
+    }
+  }
+  return names;
+}
+
+function chunks<T>(values: T[], size: number): T[][] {
+  const result: T[][] = [];
+  for (let start = 0; start < values.length; start += size) {
+    result.push(values.slice(start, start + size));
+  }
+  return result;
+}
+
+function arrayOf(value: unknown): unknown[] {
+  return Array.isArray(value) ? value : [];
 }
 
 function operationIds(include: (operation: ApiOperation) => boolean) {

@@ -22,14 +22,14 @@ No documented operation, read or write:
 - Device actions other than restart: firmware upgrades, locate or LED, provisioning
 - Radio settings: channels, transmit power, channel width (device statistics may report some values read-only)
 - Threat management (IDS/IPS), content filtering, ad blocking
-- Events, alarms, traffic insights and flow history
+- Events, alarms, traffic insights and flow history (the internal API's system log and traffic reads cover events and per-app usage)
 - Speed tests, packet capture
 
 ## The internal Network API
 
 The Network application's own web app uses an undocumented internal API at `/proxy/network/api/`, which covers much of the list above: client names and notes, client blocking, fixed IPs, and radio and port settings. It can change with any update and has no spec, so internal responses cannot be filtered from documented fields, and they carry credentials (Wi-Fi passphrases, RADIUS secrets, WAN passwords).
 
-A read-only probe confirmed that a local Network API key is accepted there, with no console login. Built in `broker/unifi_internal.py` and tracked in the coverage matrix's internal section: nine reads (active and known clients, health, devices, neighboring APs, port forwards, static routes, port profiles, the system log) and twelve writes. Record edits: rename a client, set its note or fixed IP, rename a device, set its LED, set an access point radio's channel, width, or transmit power. Actions: locate a device, block, unblock, reconnect, or forget a client, upgrade a device's firmware. Each write is a named operation with a fixed set of fields, through the same preview, approval code, and read-back as other writes; only routine ones can be batched. A field-names-only discovery read (`shapes`) covers the dashboard, which has no allowlist.
+A read-only probe confirmed that a local Network API key is accepted there, with no console login. Built in `broker/unifi_internal.py` and tracked in the coverage matrix's internal section: ten reads (active and known clients, health, devices, neighboring APs, port forwards, static routes, port profiles, the system log, traffic by app) and twelve writes. Record edits: rename a client, set its note or fixed IP, rename a device, set its LED, set an access point radio's channel, width, or transmit power. Actions: locate a device, block, unblock, reconnect, or forget a client, upgrade a device's firmware. Each write is a named operation with a fixed set of fields, through the same preview, approval code, and read-back as other writes; only routine ones can be batched. A field-names-only discovery read (`shapes`) covers the dashboard, which has no allowlist.
 
 Deliberately not added: admin accounts, backups (they contain every secret), anything that sets a credential, site and console actions, security settings such as IPS, port-forward, route, and port-profile writes, spectrum scans (they disconnect clients), and any generic internal request. A speed test command was left out: it is not in the reference client, and `health` already reports the latest result.
 

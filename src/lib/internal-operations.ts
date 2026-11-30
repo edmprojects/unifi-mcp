@@ -20,7 +20,9 @@ export const INTERNAL_READS = {
   portProfiles:
     "Switch port profiles: which networks a port carries, PoE, isolation, and speed.",
   systemLog:
-    "Recent system log events, admin (AUDIT) and client and device (CLIENT_DEVICES) alike: what happened to which client, device, network, or admin, and when. params: hours (1-168, default 24), limit (1-100, default 50)."
+    "Recent system log events, admin (AUDIT) and client and device (CLIENT_DEVICES) alike: what happened to which client, device, network, or admin, and when. params: hours (1-168, default 24), limit (1-100, default 50).",
+  traffic:
+    "Traffic by app over a recent window: totals per app, and each client's usage by app (bytes received, transmitted, and active seconds). params: hours (1-720, default 24)."
 } as const;
 
 export type InternalReadId = keyof typeof INTERNAL_READS;

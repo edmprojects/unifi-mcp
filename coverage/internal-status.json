@@ -295,5 +295,22 @@
     "live": null,
     "blocked": null,
     "note": "Not live-tested: no firmware upgrade was available. Live 2026-11-30: a preview for each device was refused with \"no firmware upgrade available\"."
+  },
+  "traffic": {
+    "milestone": "Tier 3 internal",
+    "tools": ["unifi_internal_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "test_traffic_keeps_usage_by_app_and_drops_fingerprints_and_secrets"
+      },
+      {
+        "file": "tests/lib/unifi-api.test.ts",
+        "marker": "names every app and category"
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "Allowlist written from the shapes probe's field names; client fingerprints, icons, and Wi-Fi IDs are left out. The MCP names apps and categories from the documented DPI lists. The v1 usage reports and DPI stats it replaces answered with empty lists on Network 11.0.104."
   }
 }

@@ -93,6 +93,19 @@ class FakeInternal:
         if path == "api/s/default/list/portconf":
             return ok({"_id": "pc1", "name": "IoT only", "forward": "native", "native_networkconf_id": "n30",
                        "poe_mode": "auto", "x_secret": "planted-secret"})
+        if path.startswith("v2/api/site/default/traffic?"):
+            app = {"application": 94, "category": 4, "bytes_received": 900, "bytes_transmitted": 100,
+                   "total_bytes": 1000, "x_secret": "planted-secret"}
+            return {
+                "total_usage_by_app": [{**app, "client_count": 1}],
+                "client_usage_by_app": [{
+                    "client": {"mac": "aa:bb:cc:00:00:01", "name": "Den TV", "is_wired": False,
+                               "fingerprint": {"dev_id": 5}, "icon_filename": "tv.png", "wlanconf_id": "w1",
+                               "x_passphrase": "planted-secret"},
+                    "usage_by_app": [{**app, "activity_seconds": 60}],
+                }],
+                "unlisted_field": "planted-secret",
+            }
         if path.startswith("v2/"):
             return [{"key": "EVT_1", "message": "planted-secret", "nested": {"x_password": "planted-secret"}}]
         return ok(copy.deepcopy(self.client))
@@ -206,19 +219,32 @@ class ReadTest(unittest.TestCase):
         self.assertIn("[].nested.x_password", report["dashboard"]["fields"])
         self.assertIn("[].radio_table[].x_passphrase", report["devices"]["fields"])
         self.assertIn("[]._id", report["knownClients"]["fields"])
+        self.assertIn("[].client_usage_by_app[].client.fingerprint.dev_id", report["traffic"]["fields"])
         self.assertNotIn("planted-secret", json.dumps(report))
 
-    def test_discovery_sends_a_window_ending_at_the_request_time(self):
+    def test_traffic_keeps_usage_by_app_and_drops_fingerprints_and_secrets(self):
         internal = FakeInternal()
 
-        report = unifi_internal.shapes(internal, now=1_800_000_000)
+        result = unifi_internal.read(internal, "traffic", now=1_800_000_000)
 
         end = 1_800_000_000_000
-        sent = {path: body for method, path, body in internal.calls}
-        self.assertEqual(sent["api/s/default/stat/report/daily.user"]["start"], end - 7 * 24 * 3600 * 1000)
-        self.assertEqual(sent["api/s/default/stat/report/hourly.user"]["end"], end)
-        self.assertIn(f"v2/api/site/default/traffic?start={end - 24 * 3600 * 1000}&end={end}&includeUnidentified=true", sent)
-        self.assertIn("fields", report["clientDpi"])
+        self.assertEqual(internal.calls[-1][1], f"v2/api/site/default/traffic?start={end - 24 * 3600 * 1000}&end={end}&includeUnidentified=true")
+        [traffic] = result["items"]
+        self.assertEqual(traffic["total_usage_by_app"], [{"application": 94, "category": 4, "bytes_received": 900,
+                                                          "bytes_transmitted": 100, "total_bytes": 1000, "client_count": 1}])
+        [client] = traffic["client_usage_by_app"]
+        self.assertEqual(client["client"], {"mac": "aa:bb:cc:00:00:01", "name": "Den TV", "is_wired": False})
+        self.assertEqual(client["usage_by_app"][0]["activity_seconds"], 60)
+        self.assertNotIn("planted-secret", json.dumps(result))
+
+    def test_traffic_takes_a_window_of_up_to_30_days(self):
+        internal = FakeInternal()
+        unifi_internal.read(internal, "traffic", {"hours": 720}, now=1_800_000_000)
+        self.assertIn(f"start={1_800_000_000_000 - 720 * 3600 * 1000}&", internal.calls[-1][1])
+        for params, message in (({"hours": 721}, "from 1 to 720"), ({"hours": True}, "whole number"),
+                                ({"hours": 24, "limit": 5}, "only hours")):
+            with self.assertRaisesRegex(ApiError, message):
+                unifi_internal.read(FakeInternal(), "traffic", params)
 
     def test_health_check_reports_status_per_read(self):
         def partly_broken(method, path, body):

@@ -120,8 +120,21 @@ PORT_PROFILE = {
     "stp_port_mode": True, "lldpmed_enabled": True, "port_security_enabled": True,
     "egress_rate_limit_kbps_enabled": True, "egress_rate_limit_kbps": True,
 }
+# v2 traffic: one object with per-app totals and per-client usage by app.
+# application and category are the documented API's DPI IDs
+# (getDpiApplications, getDpiApplicationCategories). Client fingerprints,
+# icons, and Wi-Fi IDs are left out.
+TRAFFIC_APP = {"application": True, "category": True, "bytes_received": True, "bytes_transmitted": True, "total_bytes": True}
+TRAFFIC = {
+    "total_usage_by_app": [{**TRAFFIC_APP, "client_count": True}],
+    "client_usage_by_app": [{
+        "client": {"mac": True, "name": True, "hostname": True, "oui": True, "is_wired": True},
+        "usage_by_app": [{**TRAFFIC_APP, "activity_seconds": True}],
+    }],
+}
 MAX_LOG_HOURS = 168
 MAX_LOG_EVENTS = 100
+MAX_TRAFFIC_HOURS = 720
 
 # name: (method, path, body, item rule, summary)
 READS = {
@@ -143,31 +156,21 @@ READS = {
     "systemLog": ("POST", f"v2/api/site/{SITE}/system-log/all", None, SYSTEM_LOG_PAGE,
                   "Recent system log events, admin (AUDIT) and client and device (CLIENT_DEVICES) alike: what "
                   "happened to which client, device, network, or admin, and when. params: hours (1-168, default 24), "
-                  "limit (1-100, default 50).")
+                  "limit (1-100, default 50)."),
+    "traffic": ("GET", f"v2/api/site/{SITE}/traffic?start={{start}}&end={{end}}&includeUnidentified=true", None, TRAFFIC,
+                "Traffic by app over a recent window: totals per app, and each client's usage by app (bytes "
+                "received, transmitted, and active seconds). params: hours (1-720, default 24)."),
 }
 
 
 
-def last_hours(hours, **fields):
-    """A report body covering the last `hours`, built when the request is sent (end in ms)."""
-    return lambda end: {**fields, "start": end - hours * 3600 * 1000, "end": end}
-
-
-USAGE_ATTRS = ["time", "user", "rx_bytes", "tx_bytes"]
-SITE_USAGE_ATTRS = ["time", "wan-rx_bytes", "wan-tx_bytes", "num_sta"]
-
 # Endpoints whose response fields are not yet known; `shapes` reports their
-# field names so allowlists can be written before they become reads. A body
-# may be a function of the request time; a path may use {start} and {end}
-# (ms, the last 24 hours).
+# field names so allowlists can be written before they become reads. On
+# Network 11.0.104 the v1 usage reports (stat/report/*.user, *.site) and DPI
+# stats (stat/stadpi, stat/sitedpi) answered with empty lists; v2 traffic
+# replaced them.
 DISCOVERY = {
     "dashboard": ("GET", f"v2/api/site/{SITE}/aggregated-dashboard?historySeconds=3600", None),
-    "clientUsageHourly": ("POST", f"api/s/{SITE}/stat/report/hourly.user", last_hours(24, attrs=USAGE_ATTRS)),
-    "clientUsageDaily": ("POST", f"api/s/{SITE}/stat/report/daily.user", last_hours(24 * 7, attrs=USAGE_ATTRS)),
-    "siteUsageHourly": ("POST", f"api/s/{SITE}/stat/report/hourly.site", last_hours(24, attrs=SITE_USAGE_ATTRS)),
-    "clientDpi": ("POST", f"api/s/{SITE}/stat/stadpi", {"type": "by_app"}),
-    "siteDpi": ("POST", f"api/s/{SITE}/stat/sitedpi", {"type": "by_app"}),
-    "traffic": ("GET", f"v2/api/site/{SITE}/traffic?start={{start}}&end={{end}}&includeUnidentified=true", None),
 }
 
 
@@ -206,18 +209,21 @@ def resolve(path, site, **ids):
 def read(call, name, params=None, now=None):
     """Run one named internal read and return only its allowlisted fields.
 
-    Only systemLog takes params; every other read refuses them.
+    Only systemLog and traffic take params; every other read refuses them.
     """
     if name not in READS:
         raise ApiError(f"Unknown internal read {name!r}.")
     method, path, body, rule, _ = READS[name]
     params = params or {}
+    window = {}
     if name == "systemLog":
         path, body = system_log_request(path, params, now)
+    elif name == "traffic":
+        window = traffic_window(params, now)
     elif params:
         raise ApiError(f"{name} takes no params.")
     site = site_name(call)
-    items = records(call(method, resolve(path, site), body), path)
+    items = records(call(method, resolve(path, site, **window), body), path)
     kept = [unifi_api.allowed(item, rule) for item in items]
     return {"read": name, "count": len(kept), "items": [item for item in kept if item is not unifi_api.MISSING]}
 
@@ -233,13 +239,30 @@ def system_log_request(path, params, now=None):
     unknown = sorted(set(params) - {"hours", "limit"})
     if unknown:
         raise ApiError(f"systemLog params are hours and limit; not {', '.join(unknown)}.")
-    hours = params.get("hours", 24)
-    limit = params.get("limit", 50)
-    for field, value, ceiling in (("hours", hours, MAX_LOG_HOURS), ("limit", limit, MAX_LOG_EVENTS)):
-        if isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= ceiling:
-            raise ApiError(f"{field} must be a whole number from 1 to {ceiling}.")
-    end = int((now if now is not None else time.time()) * 1000)
+    hours = whole_number("hours", params.get("hours", 24), MAX_LOG_HOURS)
+    limit = whole_number("limit", params.get("limit", 50), MAX_LOG_EVENTS)
+    end = now_ms(now)
     return path, {"pageNumber": 0, "pageSize": limit, "timestampFrom": end - hours * 3600 * 1000, "timestampTo": end}
+
+
+def traffic_window(params, now=None):
+    """The traffic read's start and end (ms) for the last `hours`."""
+    unknown = sorted(set(params) - {"hours"})
+    if unknown:
+        raise ApiError(f"traffic takes only hours; not {', '.join(unknown)}.")
+    hours = whole_number("hours", params.get("hours", 24), MAX_TRAFFIC_HOURS)
+    end = now_ms(now)
+    return {"start": end - hours * 3600 * 1000, "end": end}
+
+
+def whole_number(field, value, ceiling):
+    if isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= ceiling:
+        raise ApiError(f"{field} must be a whole number from 1 to {ceiling}.")
+    return value
+
+
+def now_ms(now=None):
+    return int((now if now is not None else time.time()) * 1000)
 
 
 def shapes(call, now=None):
@@ -248,17 +271,15 @@ def shapes(call, now=None):
     Used to write and check allowlists against what the gateway returns.
     """
     site = site_name(call)
-    end = int((now if now is not None else time.time()) * 1000)
     report = {}
     endpoints = {name: entry[:3] for name, entry in READS.items()}
     endpoints.update(DISCOVERY)
     for name, (method, path, body) in endpoints.items():
         if name == "systemLog":
             path, body = system_log_request(path, {}, now)
-        if callable(body):
-            body = body(end)
+        window = traffic_window({}, now) if name == "traffic" else {}
         try:
-            reply = call(method, resolve(path, site, start=end - 24 * 3600 * 1000, end=end), body)
+            reply = call(method, resolve(path, site, **window), body)
         except ApiError as error:
             report[name] = {"error": str(error)}
             continue
