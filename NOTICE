@@ -1,0 +1,9 @@
+spec/network-11.0.104.openapi.json is Ubiquiti's UniFi Network API
+specification, version 11.0.104, as a UniFi gateway serves it from its API
+docs page. Ubiquiti also publishes versions of it at apidoc-cdn.ui.com. It is
+Ubiquiti's work, is not covered by this repository's MIT license, and carries
+no license of its own. It is included unmodified so the broker and its tests
+can derive operations and field allowlists from it.
+
+UniFi is a trademark of Ubiquiti Inc. This project is not affiliated with or
+endorsed by Ubiquiti.

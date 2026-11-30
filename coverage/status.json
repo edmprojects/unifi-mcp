@@ -1,0 +1,1181 @@
+{
+  "getCountries": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_api.py",
+        "marker": "\"getCountries\""
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "getDpiApplications": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "getDpiApplicationCategories": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "getInfo": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_api.py",
+        "marker": "\"getInfo\""
+      },
+      {
+        "file": "broker/test_unifi_broker.py",
+        "marker": "\"getInfo\""
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "getPendingDevicePage": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "getSiteOverviewPage": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null,
+    "note": "The broker also reads it at every start to find the site."
+  },
+  "getAclRulePage": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "createAclRule": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createAclRule\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "getAclRuleOrdering": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "updateAclRuleOrdering": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"updateAclRuleOrdering\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "getAclRule": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "Not live-tested: the test gateway has none to read."
+  },
+  "updateAclRule": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createAclRule\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "deleteAclRule": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createAclRule\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "getConnectedClientOverviewPage": {
+    "milestone": "M0 first reads",
+    "tools": ["unifi_list_clients", "unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "tests/lib/unifi.test.ts",
+        "marker": "clients: ["
+      },
+      {
+        "file": "broker/test_unifi_broker.py",
+        "marker": "\"clients\""
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "all curated read tools over MCP stdio and through an MCP client; again via unifi_read and 3 parallel rounds on the threaded broker",
+      "result": "returned live data; no credential fields"
+    },
+    "blocked": null
+  },
+  "getConnectedClientDetails": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "executeConnectedClientAction": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_changes.py",
+        "marker": "\"executeConnectedClientAction\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "getDeviceTagPage": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "getAdoptedDeviceOverviewPage": {
+    "milestone": "M0 first reads",
+    "tools": ["unifi_list_devices", "unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "tests/lib/unifi.test.ts",
+        "marker": "devices: ["
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "all curated read tools over MCP stdio and through an MCP client; again via unifi_read and 3 parallel rounds on the threaded broker",
+      "result": "returned live data; no credential fields"
+    },
+    "blocked": null
+  },
+  "adoptDevice": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"adoptDevice\""
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "Needs a pending device to test live; none is pending."
+  },
+  "getAdoptedDeviceDetails": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_inspect_device", "unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "tests/tools.test.ts",
+        "marker": "\"getAdoptedDeviceDetails\""
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "removeDevice": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_changes.py",
+        "marker": "\"removeDevice\""
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "Irreversible through the API; fixture-tested only. Do not run live without a disposable device."
+  },
+  "executeAdoptedDeviceAction": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_changes.py",
+        "marker": "\"executeAdoptedDeviceAction\""
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "RESTART takes the device offline briefly; no live test without your go-ahead."
+  },
+  "executePortAction": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_changes.py",
+        "marker": "\"executePortAction\""
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "PoE power-cycle; not live-tested."
+  },
+  "getAdoptedDeviceLatestStatistics": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_inspect_device", "unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "tests/tools.test.ts",
+        "marker": "\"getAdoptedDeviceLatestStatistics\""
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "uptime, CPU, memory, load, uplink, interfaces for each device"
+    },
+    "blocked": null
+  },
+  "getDnsPolicyPage": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_api.py",
+        "marker": "\"getDnsPolicyPage\""
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "createDnsPolicy": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_changes.py",
+        "marker": "\"createDnsPolicy\""
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createDnsPolicy\""
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_preview_change then unifi_apply_change with the owner's Terminal codes, on a disposable A record (unifi-mcp-test.home.arpa -> 192.0.2.1)",
+      "result": "created and read back by its new ID; the gateway's DNS answered 192.0.2.1 a few seconds later"
+    },
+    "blocked": null
+  },
+  "getDnsPolicy": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_changes.py",
+        "marker": "dns/policies/{DNS_ID}"
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read on the disposable record",
+      "result": "returned the created record; 404 after deletion"
+    },
+    "blocked": null
+  },
+  "updateDnsPolicy": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_changes.py",
+        "marker": "\"updateDnsPolicy\""
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createDnsPolicy\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "deleteDnsPolicy": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_changes.py",
+        "marker": "\"deleteDnsPolicy\""
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createDnsPolicy\""
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_preview_change then unifi_apply_change with the owner's Terminal codes, on a disposable A record (unifi-mcp-test.home.arpa -> 192.0.2.1)",
+      "result": "deleted; read-back returned 404, the list was empty again, and the name returned NXDOMAIN within about 30 seconds"
+    },
+    "blocked": null
+  },
+  "getFirewallPolicies": {
+    "milestone": "M0 first reads",
+    "tools": ["unifi_list_firewall_policies", "unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "tests/lib/unifi.test.ts",
+        "marker": "\"firewall-policies\": ["
+      },
+      {
+        "file": "broker/test_unifi_broker.py",
+        "marker": "firewall-policies"
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "all curated read tools over MCP stdio and through an MCP client; again via unifi_read and 3 parallel rounds on the threaded broker",
+      "result": "returned live data; no credential fields"
+    },
+    "blocked": null
+  },
+  "createFirewallPolicy": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createFirewallPolicy\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "getFirewallPolicyOrdering": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_changes.py",
+        "marker": "\"updateFirewallPolicyOrdering\""
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "updateFirewallPolicyOrdering": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_changes.py",
+        "marker": "\"updateFirewallPolicyOrdering\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "getFirewallPolicy": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_changes.py",
+        "marker": "firewall/policies/{POLICY_ID}"
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null,
+    "note": "Spec drift seen live: the test gateway returns protocol names in upper case (\"TCP\"), outside the enum in its own installed spec; the broker resends such unchanged values as read and lists them under specDrift."
+  },
+  "updateFirewallPolicy": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_changes.py",
+        "marker": "\"updateFirewallPolicy\""
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createFirewallPolicy\""
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_preview_change then unifi_apply_change with the owner's Terminal codes, on a user-defined block policy",
+      "result": "description set, then restored to \"\"; read-back showed only description changed both times; code reuse refused"
+    },
+    "blocked": null,
+    "note": "Spec drift seen live: the test gateway returns protocol names in upper case (\"TCP\"), outside the enum in its own installed spec; the broker resends such unchanged values as read and lists them under specDrift."
+  },
+  "patchFirewallPolicy": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_changes.py",
+        "marker": "\"patchFirewallPolicy\""
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_preview_change then unifi_apply_change with the owner's Terminal codes, on a user-defined block policy",
+      "result": "loggingEnabled turned on, then off; each PATCH sent only that field and the read-back showed it as the only change"
+    },
+    "blocked": null
+  },
+  "deleteFirewallPolicy": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createFirewallPolicy\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "getFirewallZones": {
+    "milestone": "M0 first reads",
+    "tools": ["unifi_list_firewall_policies", "unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "tests/lib/unifi.test.ts",
+        "marker": "\"firewall-zones\": ["
+      },
+      {
+        "file": "broker/test_unifi_broker.py",
+        "marker": "firewall-zones"
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "all curated read tools over MCP stdio and through an MCP client; again via unifi_read and 3 parallel rounds on the threaded broker",
+      "result": "returned live data; no credential fields"
+    },
+    "blocked": null
+  },
+  "createFirewallZone": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createFirewallZone\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "getFirewallZone": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "updateFirewallZone": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createFirewallZone\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "deleteFirewallZone": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createFirewallZone\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "getVouchers": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_api.py",
+        "marker": "\"getVouchers\""
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "createVouchers": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_changes.py",
+        "marker": "\"createVouchers\""
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "Codes appear only in the broker's Terminal."
+  },
+  "deleteVouchers": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_changes.py",
+        "marker": "\"deleteVouchers\""
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "Irreversible; deletes every voucher the filter matches."
+  },
+  "getVoucher": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_api.py",
+        "marker": "\"getVoucher\""
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "Not live-tested: the test gateway has none to read."
+  },
+  "deleteVoucher": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"deleteVoucher\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "getNetworksOverviewPage": {
+    "milestone": "M0 first reads",
+    "tools": [
+      "unifi_list_networks",
+      "unifi_list_wifi_broadcasts",
+      "unifi_list_firewall_policies",
+      "unifi_read"
+    ],
+    "fixtureTests": [
+      {
+        "file": "tests/lib/unifi.test.ts",
+        "marker": "networks: ["
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "all curated read tools over MCP stdio and through an MCP client; again via unifi_read and 3 parallel rounds on the threaded broker",
+      "result": "returned live data; no credential fields"
+    },
+    "blocked": null
+  },
+  "createNetwork": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createNetwork\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "getNetworkDetails": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_changes.py",
+        "marker": "networks/{NETWORK_ID}\""
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "updateNetwork": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createNetwork\""
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "Preview shows the network's references."
+  },
+  "deleteNetwork": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_changes.py",
+        "marker": "\"deleteNetwork\""
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createNetwork\""
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "Preview shows the network's references."
+  },
+  "getNetworkReferences": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_changes.py",
+        "marker": "networkReferences"
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "getRadiusProfileOverviewPage": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "getLagPage": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null,
+    "note": "Not live-tested beyond empty lists: the test gateway has no separate switch."
+  },
+  "getLag": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "Not live-tested beyond empty lists: the test gateway has no separate switch. Not live-tested: the test gateway has none to read."
+  },
+  "getMcLagDomainPage": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null,
+    "note": "Not live-tested beyond empty lists: the test gateway has no separate switch."
+  },
+  "getMcLagDomain": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "Not live-tested beyond empty lists: the test gateway has no separate switch. Not live-tested: the test gateway has none to read."
+  },
+  "getSwitchStackPage": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null,
+    "note": "Not live-tested beyond empty lists: the test gateway has no separate switch."
+  },
+  "getSwitchStack": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "Not live-tested beyond empty lists: the test gateway has no separate switch. Not live-tested: the test gateway has none to read."
+  },
+  "getTrafficMatchingLists": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "createTrafficMatchingList": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createTrafficMatchingList\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "getTrafficMatchingList": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "Not live-tested: the test gateway has none to read."
+  },
+  "updateTrafficMatchingList": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createTrafficMatchingList\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "deleteTrafficMatchingList": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createTrafficMatchingList\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "getVpnServerPage": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "getSiteToSiteVpnTunnelPage": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "getWansOverviewPage": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "returned documented fields; no credential fields"
+    },
+    "blocked": null
+  },
+  "getWifiBroadcastPage": {
+    "milestone": "M0 first reads",
+    "tools": ["unifi_list_wifi_broadcasts", "unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "tests/lib/unifi.test.ts",
+        "marker": "\"wifi-broadcasts\": ["
+      },
+      {
+        "file": "broker/test_unifi_broker.py",
+        "marker": "wifi-broadcasts"
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "all curated read tools over MCP stdio and through an MCP client; again via unifi_read and 3 parallel rounds on the threaded broker",
+      "result": "returned live data; no credential fields"
+    },
+    "blocked": null
+  },
+  "createWifiBroadcast": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createWifiBroadcast\""
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "Open and Enterprise SSIDs only: personal security needs a passphrase, which the MCP refuses to handle."
+  },
+  "getWifiBroadcastDetails": {
+    "milestone": "M3 reads",
+    "tools": ["unifi_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_api.py",
+        "marker": "\"getWifiBroadcastDetails\""
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "test_every_read_returns_only_documented_non_credential_fields"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "unifi_read over MCP stdio against the restarted broker (API 11.0.104)",
+      "result": "security type and roaming flags only; no passphrase"
+    },
+    "blocked": null
+  },
+  "updateWifiBroadcast": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_changes.py",
+        "marker": "\"updateWifiBroadcast\""
+      },
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createWifiBroadcast\""
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "The broker resends the current passphrase; changing a passphrase is refused."
+  },
+  "deleteWifiBroadcast": {
+    "milestone": "M4 writes",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_spec_workflows.py",
+        "marker": "\"createWifiBroadcast\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  }
+}

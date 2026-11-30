@@ -1,0 +1,299 @@
+{
+  "activeClients": {
+    "milestone": "Tier 1 internal",
+    "tools": ["unifi_internal_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "\"activeClients\""
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "read-internal over the broker socket on the installed daemon",
+      "result": "connected clients; 30 of 144 field paths kept; no credential fields"
+    },
+    "blocked": null
+  },
+  "knownClients": {
+    "milestone": "Tier 1 internal",
+    "tools": ["unifi_internal_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "\"knownClients\""
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "read-internal over the broker socket on the installed daemon",
+      "result": "known clients; 12 of 62 field paths kept; no credential fields"
+    },
+    "blocked": null
+  },
+  "health": {
+    "milestone": "Tier 1 internal",
+    "tools": ["unifi_internal_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "results[\"health\"]"
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "read-internal over the broker socket on the installed daemon",
+      "result": "per-subsystem status; also through unifi_internal_read"
+    },
+    "blocked": null
+  },
+  "devices": {
+    "milestone": "Tier 1 internal",
+    "tools": ["unifi_internal_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "\"devices\""
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "read-internal over the broker socket on the installed daemon",
+      "result": "devices with radio and port tables, 50 field paths kept; no credential fields"
+    },
+    "blocked": null
+  },
+  "rogueAps": {
+    "milestone": "Tier 1 internal",
+    "tools": ["unifi_internal_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "\"rogueAps\""
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "read-internal over the broker socket on the installed daemon",
+      "result": "neighboring APs; 13 of 25 field paths kept"
+    },
+    "blocked": null
+  },
+  "portForwards": {
+    "milestone": "Tier 1 internal",
+    "tools": ["unifi_internal_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "\"portForwards\""
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "read-internal over the broker socket on the installed daemon",
+      "result": "0 rules: none configured"
+    },
+    "blocked": null
+  },
+  "routes": {
+    "milestone": "Tier 1 internal",
+    "tools": ["unifi_internal_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_broker.py",
+        "marker": "\"name\": \"routes\""
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "read-internal over the broker socket on the installed daemon",
+      "result": "0 static routes: none configured"
+    },
+    "blocked": null
+  },
+  "renameClient": {
+    "milestone": "Tier 1 internal",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "\"renameClient\""
+      }
+    ],
+    "live": {
+      "date": "2026-11-29",
+      "how": "preview-change then apply-change over the broker socket with the owner's codes from sudo pending, on a client with a UUID record ID",
+      "result": "renamed a client and back; each read-back showed only name changed; code reuse refused"
+    },
+    "blocked": null
+  },
+  "setClientNote": {
+    "milestone": "Tier 1 internal",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "\"setClientNote\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "setClientFixedIp": {
+    "milestone": "Tier 1 internal",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "\"setClientFixedIp\""
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "Labeled disruptive: the client gets the reserved address at its next lease renewal."
+  },
+  "renameDevice": {
+    "milestone": "Tier 1 internal",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "\"renameDevice\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "setDeviceLed": {
+    "milestone": "Tier 1 internal",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "\"setDeviceLed\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "locateDevice": {
+    "milestone": "Tier 1 internal",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "\"locateDevice\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "portProfiles": {
+    "milestone": "Tier 2 internal",
+    "tools": ["unifi_internal_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "\"portProfiles\""
+      }
+    ],
+    "live": {
+      "date": "2026-11-30",
+      "how": "read-internal and pnpm smoke against the installed daemon",
+      "result": "answered with 0 profiles"
+    },
+    "blocked": null,
+    "note": "list/portconf answered with no profiles on the test gateway; unconfirmed whether none exist or Network 11 keeps them elsewhere."
+  },
+  "systemLog": {
+    "milestone": "Tier 2 internal",
+    "tools": ["unifi_internal_read"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "\"systemLog\""
+      }
+    ],
+    "live": {
+      "date": "2026-11-30",
+      "how": "read-internal and pnpm smoke against the installed daemon",
+      "result": "events from the last 24 hours, admin (AUDIT) and client (CLIENT_DEVICES); 106 field paths kept, none credential-like"
+    },
+    "blocked": null,
+    "note": "Allowlist written from the shapes probe's field names. Only the all log is read: client-alert and device-alert returned no events without class-specific filters, and admin-activity used a different event shape."
+  },
+  "setDeviceRadio": {
+    "milestone": "Tier 2 internal",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "\"setDeviceRadio\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "blockClient": {
+    "milestone": "Tier 2 internal",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "\"blockClient\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "unblockClient": {
+    "milestone": "Tier 2 internal",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "\"unblockClient\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "reconnectClient": {
+    "milestone": "Tier 2 internal",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "\"reconnectClient\""
+      }
+    ],
+    "live": null,
+    "blocked": null
+  },
+  "forgetClient": {
+    "milestone": "Tier 2 internal",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "\"forgetClient\""
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "Destructive and irreversible; never batched."
+  },
+  "upgradeDevice": {
+    "milestone": "Tier 2 internal",
+    "tools": ["unifi_preview_change", "unifi_apply_change"],
+    "fixtureTests": [
+      {
+        "file": "broker/test_unifi_internal.py",
+        "marker": "\"upgradeDevice\""
+      }
+    ],
+    "live": null,
+    "blocked": null,
+    "note": "Not live-tested: no firmware upgrade was available. Live 2026-11-30: a preview for each device was refused with \"no firmware upgrade available\"."
+  }
+}
