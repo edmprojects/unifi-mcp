@@ -52,7 +52,7 @@ import unifi_broker  # noqa: E402
 import unifi_changes  # noqa: E402
 import unifi_internal  # noqa: E402
 
-LABEL = "io.github.ethandm.unifi-broker"
+LABEL = "io.github.edmprojects.unifi-broker"
 # Labels of earlier installs. An update from one of them runs that install's
 # code, which loads the new label from the old plist path; the next update or
 # uninstall removes the old plist.

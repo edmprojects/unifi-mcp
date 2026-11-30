@@ -205,7 +205,7 @@ class OwnerCommandTest(unittest.TestCase):
         self.assertEqual(stat.S_IMODE(self.layout.key.stat().st_mode), 0o400)
         self.assertEqual(system.recorded, [
             ["fchown", "_unifibroker"],
-            ["/bin/launchctl", "kickstart", "-k", "system/io.github.ethandm.unifi-broker"],
+            ["/bin/launchctl", "kickstart", "-k", "system/io.github.edmprojects.unifi-broker"],
         ])
         with self.assertRaisesRegex(unifi_broker.UniFiError, "without whitespace"):
             unifi_service.set_key(self.layout, system, prompt=lambda _: "two words")

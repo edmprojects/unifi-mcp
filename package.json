@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Local UniFi Network MCP server with a key-holding broker and owner-approved writes",
   "license": "MIT",
-  "repository": "github:EthanDM/unifi-mcp",
+  "repository": "github:edmprojects/unifi-mcp",
   "private": true,
   "type": "module",
   "engines": {

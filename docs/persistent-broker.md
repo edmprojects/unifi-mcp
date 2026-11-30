@@ -17,7 +17,7 @@ The broker is the only process that holds the UniFi API key. It runs permanently
 | Code          | Installed root-owned in `/Library/Application Support/UniFiBroker/`, not writable by agents                                                                        |
 | Gateway       | `/Library/Application Support/UniFiBroker/gateway.json`: address and TLS public-key pin, root-owned, set with `set-gateway`                                        |
 | Key           | `/Library/Application Support/UniFiBroker/secret/api-key`, owner `_unifibroker`, mode `0400`, in a `0700` directory; FileVault at rest; excluded from Time Machine |
-| Lifecycle     | LaunchDaemon `io.github.ethandm.unifi-broker`: starts at boot, restarts after a crash                                                                              |
+| Lifecycle     | LaunchDaemon `io.github.edmprojects.unifi-broker`: starts at boot, restarts after a crash                                                                          |
 | Client socket | In `/Library/Application Support/UniFiBroker/run/`, owned by `_unifibroker`, connectable only by the `unifibroker` group (the owner)                               |
 | Approvals     | `sudo "$UNIFI_BROKER" pending` prints the plan and code                                                                                                            |
 

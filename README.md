@@ -27,7 +27,7 @@ See [SECURITY.md](SECURITY.md) for what this does and does not protect against.
 ## Setup
 
 ```bash
-git clone https://github.com/EthanDM/unifi-mcp.git
+git clone https://github.com/edmprojects/unifi-mcp.git
 cd unifi-mcp
 pnpm install
 pnpm build
