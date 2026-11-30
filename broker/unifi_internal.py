@@ -121,9 +121,9 @@ PORT_PROFILE = {
     "egress_rate_limit_kbps_enabled": True, "egress_rate_limit_kbps": True,
 }
 # v2 traffic: one object with per-app totals and per-client usage by app.
-# application and category are the documented API's DPI IDs
-# (getDpiApplications, getDpiApplicationCategories). Client fingerprints,
-# icons, and Wi-Fi IDs are left out.
+# category is a documented DPI category ID; application is numbered within it
+# (the documented app ID is category * 65536 + application). Client
+# fingerprints, icons, and Wi-Fi IDs are left out.
 TRAFFIC_APP = {"application": True, "category": True, "bytes_received": True, "bytes_transmitted": True, "total_bytes": True}
 TRAFFIC = {
     "total_usage_by_app": [{**TRAFFIC_APP, "client_count": True}],
@@ -134,7 +134,9 @@ TRAFFIC = {
 }
 MAX_LOG_HOURS = 168
 MAX_LOG_EVENTS = 100
-MAX_TRAFFIC_HOURS = 720
+# Network 11.0.104 keeps 24 hours of traffic: totals grew up to a 24-hour
+# window and were identical for 25, 30, 48, 168, and 720 hours.
+MAX_TRAFFIC_HOURS = 24
 
 # name: (method, path, body, item rule, summary)
 READS = {
@@ -159,7 +161,7 @@ READS = {
                   "limit (1-100, default 50)."),
     "traffic": ("GET", f"v2/api/site/{SITE}/traffic?start={{start}}&end={{end}}&includeUnidentified=true", None, TRAFFIC,
                 "Traffic by app over a recent window: totals per app, and each client's usage by app (bytes "
-                "received, transmitted, and active seconds). params: hours (1-720, default 24)."),
+                "received, transmitted, and active seconds). params: hours (1-24, default 24); the gateway keeps 24 hours."),
 }
 
 

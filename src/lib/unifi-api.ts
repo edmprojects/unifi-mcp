@@ -62,14 +62,14 @@ export class UnifiApiClient {
 
   /**
    * Adds applicationName and categoryName to every traffic entry. Traffic
-   * reports DPI IDs only; the names come from the documented DPI lists, and
-   * an ID missing from them is named null.
+   * reports DPI numbers only; the names come from the documented DPI lists,
+   * and a number missing from them is named null.
    */
   private async withAppNames(
     result: Record<string, unknown>
   ): Promise<Record<string, unknown>> {
     const entries = trafficEntries(result);
-    const appIds = [...new Set(entries.map((entry) => entry.application))];
+    const appIds = [...new Set(entries.map(dpiApplicationId))];
     const [categories, ...appPages] = await Promise.all([
       this.read("getDpiApplicationCategories", { limit: 200 }),
       ...chunks(appIds, APP_IDS_PER_REQUEST).map((ids) =>
@@ -82,7 +82,7 @@ export class UnifiApiClient {
     const categoryName = namesById([categories]);
     const appName = namesById(appPages);
     for (const entry of entries) {
-      entry.applicationName = appName.get(entry.application) ?? null;
+      entry.applicationName = appName.get(dpiApplicationId(entry)) ?? null;
       entry.categoryName = categoryName.get(entry.category) ?? null;
     }
     return result;
@@ -168,13 +168,23 @@ export class UnifiApiClient {
   }
 }
 
-/** The broker caps a filter at 1,000 characters; 100 IDs of up to 6 digits fit. */
+/** The broker caps a filter at 1,000 characters; 100 IDs of up to 8 digits fit. */
 const APP_IDS_PER_REQUEST = 100;
 
 type TrafficEntry = Record<string, unknown> & {
   application: number;
-  category?: unknown;
+  category: number;
 };
+
+/**
+ * Traffic numbers an app within its category; the documented app list
+ * (getDpiApplications) combines the two as category × 65536 + application.
+ * Seen live on Network 11.0.104: matching on the app number alone named only
+ * category 0 apps, and could match an app in another category.
+ */
+function dpiApplicationId(entry: TrafficEntry): number {
+  return entry.category * 65536 + entry.application;
+}
 
 /** Every per-app entry of a traffic read: the totals and each client's usage. */
 function trafficEntries(result: Record<string, unknown>): TrafficEntry[] {
@@ -187,7 +197,8 @@ function trafficEntries(result: Record<string, unknown>): TrafficEntry[] {
   }
   return entries.filter(
     (entry): entry is TrafficEntry =>
-      typeof asRecord(entry).application === "number"
+      typeof asRecord(entry).application === "number" &&
+      typeof asRecord(entry).category === "number"
   );
 }
 

@@ -3,7 +3,12 @@ import { describe, expect, it } from "vitest";
 import type { BrokerJsonRequest } from "../../src/lib/broker-client.js";
 import { UnifiApiClient } from "../../src/lib/unifi-api.js";
 
-const APPS: Record<number, string> = { 94: "Netflix", 150: "YouTube" };
+/** Documented app IDs: category × 65536 + the app's number in its category. */
+const APPS: Record<number, string> = {
+  [4 * 65536 + 94]: "Netflix",
+  [4 * 65536 + 150]: "YouTube",
+  94: "Not Netflix: app 94 of category 0"
+};
 const CATEGORIES = [
   { id: 4, name: "Media streaming services" },
   { id: 13, name: "Web services" }
@@ -60,8 +65,8 @@ function trafficClient(appIds: number[]) {
 }
 
 describe("traffic app names", () => {
-  it("names every app and category, and leaves an unknown ID null", async () => {
-    const { client } = trafficClient([94, 150, 99999]);
+  it("names every app by category and number, and leaves an unknown one null", async () => {
+    const { client } = trafficClient([94, 150, 999]);
 
     const result = await client.readInternal("traffic", { hours: 24 });
 
@@ -83,7 +88,7 @@ describe("traffic app names", () => {
   });
 
   it("asks for app names in pages of 100 IDs that fit the broker's filter limit", async () => {
-    const ids = Array.from({ length: 250 }, (_, index) => 100000 + index);
+    const ids = Array.from({ length: 250 }, (_, index) => 60000 + index);
     const { client, requests } = trafficClient(ids);
 
     await client.readInternal("traffic");

@@ -237,11 +237,11 @@ class ReadTest(unittest.TestCase):
         self.assertEqual(client["usage_by_app"][0]["activity_seconds"], 60)
         self.assertNotIn("planted-secret", json.dumps(result))
 
-    def test_traffic_takes_a_window_of_up_to_30_days(self):
+    def test_traffic_takes_a_window_of_up_to_the_24_hours_the_gateway_keeps(self):
         internal = FakeInternal()
-        unifi_internal.read(internal, "traffic", {"hours": 720}, now=1_800_000_000)
-        self.assertIn(f"start={1_800_000_000_000 - 720 * 3600 * 1000}&", internal.calls[-1][1])
-        for params, message in (({"hours": 721}, "from 1 to 720"), ({"hours": True}, "whole number"),
+        unifi_internal.read(internal, "traffic", {"hours": 6}, now=1_800_000_000)
+        self.assertIn(f"start={1_800_000_000_000 - 6 * 3600 * 1000}&", internal.calls[-1][1])
+        for params, message in (({"hours": 25}, "from 1 to 24"), ({"hours": True}, "whole number"),
                                 ({"hours": 24, "limit": 5}, "only hours")):
             with self.assertRaisesRegex(ApiError, message):
                 unifi_internal.read(FakeInternal(), "traffic", params)
