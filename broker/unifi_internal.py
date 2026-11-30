@@ -146,10 +146,28 @@ READS = {
                   "limit (1-100, default 50).")
 }
 
+
+
+def last_hours(hours, **fields):
+    """A report body covering the last `hours`, built when the request is sent (end in ms)."""
+    return lambda end: {**fields, "start": end - hours * 3600 * 1000, "end": end}
+
+
+USAGE_ATTRS = ["time", "user", "rx_bytes", "tx_bytes"]
+SITE_USAGE_ATTRS = ["time", "wan-rx_bytes", "wan-tx_bytes", "num_sta"]
+
 # Endpoints whose response fields are not yet known; `shapes` reports their
-# field names so allowlists can be written before they become reads.
+# field names so allowlists can be written before they become reads. A body
+# may be a function of the request time; a path may use {start} and {end}
+# (ms, the last 24 hours).
 DISCOVERY = {
     "dashboard": ("GET", f"v2/api/site/{SITE}/aggregated-dashboard?historySeconds=3600", None),
+    "clientUsageHourly": ("POST", f"api/s/{SITE}/stat/report/hourly.user", last_hours(24, attrs=USAGE_ATTRS)),
+    "clientUsageDaily": ("POST", f"api/s/{SITE}/stat/report/daily.user", last_hours(24 * 7, attrs=USAGE_ATTRS)),
+    "siteUsageHourly": ("POST", f"api/s/{SITE}/stat/report/hourly.site", last_hours(24, attrs=SITE_USAGE_ATTRS)),
+    "clientDpi": ("POST", f"api/s/{SITE}/stat/stadpi", {"type": "by_app"}),
+    "siteDpi": ("POST", f"api/s/{SITE}/stat/sitedpi", {"type": "by_app"}),
+    "traffic": ("GET", f"v2/api/site/{SITE}/traffic?start={{start}}&end={{end}}&includeUnidentified=true", None),
 }
 
 
@@ -224,20 +242,23 @@ def system_log_request(path, params, now=None):
     return path, {"pageNumber": 0, "pageSize": limit, "timestampFrom": end - hours * 3600 * 1000, "timestampTo": end}
 
 
-def shapes(call):
+def shapes(call, now=None):
     """Field names, never values, of every read and discovery endpoint.
 
     Used to write and check allowlists against what the gateway returns.
     """
     site = site_name(call)
+    end = int((now if now is not None else time.time()) * 1000)
     report = {}
     endpoints = {name: entry[:3] for name, entry in READS.items()}
     endpoints.update(DISCOVERY)
     for name, (method, path, body) in endpoints.items():
         if name == "systemLog":
-            path, body = system_log_request(path, {})
+            path, body = system_log_request(path, {}, now)
+        if callable(body):
+            body = body(end)
         try:
-            reply = call(method, resolve(path, site), body)
+            reply = call(method, resolve(path, site, start=end - 24 * 3600 * 1000, end=end), body)
         except ApiError as error:
             report[name] = {"error": str(error)}
             continue

@@ -208,6 +208,18 @@ class ReadTest(unittest.TestCase):
         self.assertIn("[]._id", report["knownClients"]["fields"])
         self.assertNotIn("planted-secret", json.dumps(report))
 
+    def test_discovery_sends_a_window_ending_at_the_request_time(self):
+        internal = FakeInternal()
+
+        report = unifi_internal.shapes(internal, now=1_800_000_000)
+
+        end = 1_800_000_000_000
+        sent = {path: body for method, path, body in internal.calls}
+        self.assertEqual(sent["api/s/default/stat/report/daily.user"]["start"], end - 7 * 24 * 3600 * 1000)
+        self.assertEqual(sent["api/s/default/stat/report/hourly.user"]["end"], end)
+        self.assertIn(f"v2/api/site/default/traffic?start={end - 24 * 3600 * 1000}&end={end}&includeUnidentified=true", sent)
+        self.assertIn("fields", report["clientDpi"])
+
     def test_health_check_reports_status_per_read(self):
         def partly_broken(method, path, body):
             if path == "api/self/sites":
