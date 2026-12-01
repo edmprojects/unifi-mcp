@@ -20,6 +20,10 @@ A local UniFi MCP for one UniFi gateway covering the documented Network API: rea
 - Never commit anything from a real network: gateway addresses, TLS pins, site, network, or client IDs, MAC addresses, or device and SSID names. Tests use synthetic values (documentation IPs and MACs, placeholder UUIDs).
 - Do not register or install this MCP in any client config unless asked.
 
+## Delivery
+
+Delivery: pull-request
+
 ## Verification
 
 ```bash
