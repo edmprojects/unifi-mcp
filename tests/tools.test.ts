@@ -171,6 +171,7 @@ describe("full API tools", () => {
       }
     ]);
     expect(preview.structuredContent?.approval).toContain("pending");
+    expect(preview.structuredContent?.approval).toContain("question tool");
   });
 
   it("inspects a device with its details and latest statistics together", async () => {
