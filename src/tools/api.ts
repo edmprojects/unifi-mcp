@@ -117,7 +117,7 @@ export function createApiTools(api: UnifiApiClient): ToolDefinition[] {
     {
       name: "unifi_preview_change",
       title: "Preview UniFi Configuration Change",
-      description: `Plans one documented Network API write without applying it. For updates, pass only the fields to change in \`changes\`; the broker merges them into the current record. Returns the target, current state, exact body, diff, impact, and rollback. The broker gives the owner a one-time approval code through \`sudo … pending\`; ask the owner for it. Credential fields cannot be set. Internal (unofficial) writes use the same flow: ${internalWriteHelp}. Their IDs come from unifi_internal_read knownClients or devices.`,
+      description: `Plans one documented Network API write without applying it. For updates, pass only the fields to change in \`changes\`; the broker merges them into the current record. Returns the target, current state, exact body, diff, impact, and rollback. The broker gives the owner a one-time approval code through \`sudo … pending\`; ask the owner for it with your question tool, without ending your turn. Credential fields cannot be set. Internal (unofficial) writes use the same flow: ${internalWriteHelp}. Their IDs come from unifi_internal_read knownClients or devices.`,
       inputShape: previewChangeSchema.shape,
       outputShape: {
         operationId: z.string(),

@@ -26,7 +26,7 @@ export const ALL_WRITE_IDS = [
 ] as [string, ...string[]];
 
 const APPROVAL_INSTRUCTION =
-  'The broker showed this change and a one-time approval code to the owner only, through `sudo "/Library/Application Support/UniFiBroker/bin/unifi-broker" pending`. Ask the owner for the code, then call unifi_apply_change with this changeId.';
+  'The broker showed this change and a one-time approval code to the owner only, through `sudo "/Library/Application Support/UniFiBroker/bin/unifi-broker" pending`. Ask the owner for the code with your question tool (AskUserQuestion, request_user_input, or your client\'s equivalent) and wait for the answer in this turn, so the apply and its checks continue without a new message. Ask in chat only if you have no question tool. Then call unifi_apply_change with this changeId.';
 
 /**
  * Full-API access through the broker: any documented read, and any documented
